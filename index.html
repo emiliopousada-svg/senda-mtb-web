@@ -1,94 +1,964 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b100e">
-  <meta name="description" content="Senda MTB: rutas, GPS, mapas, estadísticas y comunidad para vivir cada aventura en bicicleta de montaña.">
-  <title>Senda MTB — Tu próxima aventura empieza aquí</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENDA-MTB — Navegación GPS & Telemetría para Ciclismo de Montaña</title>
+  <meta name="description" content="SENDA MTB: registra tus salidas, navega con mapas offline, consulta tus estadísticas y comparte rutas con la comunidad MTB." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            trail: {
+              950: '#060908',
+              900: '#0b100e',
+              850: '#101714',
+              800: '#16201c',
+              700: '#22302a',
+            },
+            emeraldNeon: '#10b981',
+            blazeOrange: '#f97316',
+          },
+          backgroundImage: {
+            'topo-pattern': "radial-gradient(circle at 25% 25%, rgba(16, 185, 129, 0.08) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.06) 0%, transparent 45%)",
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base y utilidades personalizadas */
+    body {
+      background-color: #060908;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Líneas topográficas decorativas en el fondo */
+    .topo-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism Navbar */
+    .glass-nav {
+      background: rgba(6, 9, 8, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Tarjetas Bento con brillo sutil al hover */
+    .bento-card {
+      background: linear-gradient(145deg, rgba(22, 32, 28, 0.65), rgba(11, 16, 14, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.38);
+      box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.14);
+    }
+
+    /* Animación de pulso GPS en el mapa */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .gps-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+
+    /* Animación de trazo de ruta SVG */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .route-flow {
+      stroke-dasharray: 8 4;
+      animation: dashFlow 2.4s linear infinite;
+    }
+
+    /* Animaciones de entrada al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22302a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+  </style>
 </head>
-<body>
-  <header class="header">
-    <a class="brand" href="#inicio" aria-label="Senda MTB, inicio">
-      <span class="brand-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 31 16 8l7 14 5-9 9 18H4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m13 31 8-12 8 12" fill="none" stroke="#b8f36b" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-      <span>SENDA<span class="brand-muted"> MTB</span></span>
-    </a>
-    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav" aria-label="Navegación principal">
-      <a href="#funciones">Funciones</a><a href="#comunidad">Comunidad</a><a href="#evolucion">Evolución</a>
-      <a class="nav-button" href="#descarga">Descubre la app <span>↗</span></a>
-    </nav>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Logo SENDA-MTB -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+          <!-- Icono SVG montaña + sendero -->
+          <svg class="w-6 h-6 text-trail-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+            <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19" class="stroke-orange-600" stroke-width="2.2" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-xl tracking-tight text-white leading-none">
+            SENDA-<span class="text-emerald-400">MTB</span>
+          </span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mt-0.5">Trail GPS Nav</span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#caracteristicas" class="hover:text-emerald-400 transition-colors">Características</a>
+        <a href="#telemetria" class="hover:text-emerald-400 transition-colors">Altimetría</a>
+        <a href="#caracteristicas" class="hover:text-emerald-400 transition-colors">Mapas Offline</a>
+        <a href="#comunidad" class="hover:text-emerald-400 transition-colors">Comunidad</a>
+      </nav>
+
+      <!-- Acceso a funciones + menú móvil -->
+      <div class="flex items-center gap-3">
+        <a href="#descargar"
+           class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl font-display font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-trail-950 shadow-lg shadow-emerald-500/25 transition-all active:scale-95">
+          <!-- Icono de acceso -->
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+          <span>Google Play</span>
+        </a>
+
+        <!-- Botón menú móvil -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false"
+                class="md:hidden p-2.5 rounded-xl bg-white/5 text-slate-300 hover:text-white border border-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-trail-950/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#caracteristicas" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-emerald-400">Características</a>
+      <a href="#telemetria" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-emerald-400">Altimetría</a>
+      <a href="#caracteristicas" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-emerald-400">Mapas Offline</a>
+      <a href="#descargar" class="block px-3 py-2.5 rounded-xl text-base font-medium text-emerald-400 hover:bg-white/5">Conoce Senda MTB</a>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-photo"></div><div class="hero-shade"></div>
-      <div class="hero-content">
-        <div class="eyebrow"><span class="pulse"></span> HECHA PARA SALIR AHÍ FUERA</div>
-        <h1>Tu ruta.<br><span>Tu ritmo.</span><br>Tu aventura.</h1>
-        <p class="hero-lead">Todo lo que necesitas para vivir el MTB: prepara tus recorridos, sigue tu actividad y comparte el camino.</p>
-        <div class="hero-actions"><a class="btn-primary" href="#funciones">Explorar Senda MTB <span>↗</span></a><a class="btn-quiet" href="#experiencia">Conoce la experiencia <span>↓</span></a></div>
-        <div class="hero-tags"><span><i>⌖</i> GPS y rutas</span><span><i>▧</i> Mapas</span><span><i>⌁</i> Comunidad</span></div>
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION IMPACTANTE CON MOCKUP INTERACTIVO DE SMARTPHONE       -->
+  <!-- ===================================================================== -->
+  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 topo-grid bg-topo-pattern overflow-hidden">
+    <!-- Resplandores ambientales -->
+    <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[380px] bg-emerald-500/15 blur-[130px] rounded-full"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[420px] h-[420px] bg-orange-500/10 blur-[130px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Columna Izquierda: Copy y CTAs -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Etiqueta superior -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>GPS, navegación y comunidad para MTB</span>
+          </div>
+
+          <!-- Título principal -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.1] mb-6">
+            Domina cada sendero. <br class="hidden sm:inline" />
+            <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-orange-400 bg-clip-text text-transparent">
+              Explora. Registra. Comparte.
+            </span>
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            <strong class="text-white font-semibold">SENDA MTB</strong> reúne en tu móvil las herramientas para preparar recorridos, registrar tus salidas, consultar mapas descargados, analizar tu evolución y compartir rutas con otros ciclistas.
+          </p>
+
+          <!-- Botones de acción -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+            <!-- Acceso a la sección de funciones -->
+            <a href="#descargar"
+               class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-3.5 px-6 py-3.5 rounded-2xl bg-trail-900 hover:bg-trail-800 text-white border border-emerald-500/45 hover:border-emerald-400 shadow-xl shadow-emerald-500/15 transition-all active:scale-95 group">
+              <!-- Icono de acceso a la app -->
+              <svg class="w-8 h-8 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8">
+                <path d="M3.6 2.1C3.3 2.4 3.1 2.9 3.1 3.6V20.4C3.1 21.1 3.3 21.6 3.6 21.9L3.7 22L13.1 12.6V12.4V12.2L3.7 2.8L3.6 2.1Z" fill="#00D2FF"/>
+                <path d="M16.2 15.7L13.1 12.6V12.4V12.2L16.2 9.1L16.3 9.2L20 11.3C21.1 11.9 21.1 12.9 20 13.5L16.3 15.6L16.2 15.7Z" fill="#FFCE00"/>
+                <path d="M16.3 15.6L13.1 12.4L3.6 21.9C4 22.3 4.6 22.3 5.3 21.9L16.3 15.6Z" fill="#F43249"/>
+                <path d="M16.3 9.2L5.3 2.9C4.6 2.5 4 2.5 3.6 2.9L13.1 12.4L16.3 9.2Z" fill="#00F076"/>
+              </svg>
+              <div class="text-left leading-tight">
+                <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-300">DESCUBRE</span>
+                <span class="block font-display font-extrabold text-lg text-white tracking-tight">SENDA MTB</span>
+              </div>
+            </a>
+
+            <a href="#caracteristicas"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl font-display font-bold text-base bg-white/5 hover:bg-white/10 text-white border border-white/15 transition-all">
+              <span>Explorar Funciones</span>
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Badges técnicos comerciales (Android + Offline + GPX) -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2.5 text-xs sm:text-sm text-slate-400">
+            <span class="inline-flex items-center gap-2 text-slate-200 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Aplicación Android</span>
+            </span>
+            <span class="hidden sm:inline text-slate-600">•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+              <span>Mapas offline y rutas GPX</span>
+            </span>
+            <span class="hidden sm:inline text-slate-600">•</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-xs">
+              GPS · Rutas · Comunidad
+            </span>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Mockup Interactivo de Smartphone -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          
+          <!-- Selector interactivo de ruta encima del teléfono -->
+          <div class="mb-4 flex items-center gap-2 p-1.5 rounded-2xl bg-trail-850/90 border border-white/10 shadow-lg">
+            <button type="button" id="btn-route-1" onclick="switchMockupRoute(0)"
+                    class="px-3.5 py-2 rounded-xl text-xs font-display font-bold transition-all bg-emerald-500 text-trail-950 shadow">
+              Ruta Monte Castrove
+            </button>
+            <button type="button" id="btn-route-2" onclick="switchMockupRoute(1)"
+                    class="px-3.5 py-2 rounded-xl text-xs font-display font-bold transition-all text-slate-300 hover:text-white">
+              Descenso Técnico
+            </button>
+          </div>
+
+          <!-- Chasis del Smartphone -->
+          <div class="relative w-full max-w-[330px] rounded-[2.6rem] p-3 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(16,185,129,0.18)] border border-white/15">
+            <!-- Altavoz / Cámara frontal -->
+            <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-30 flex items-center justify-end px-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700"></span>
+            </div>
+
+            <!-- Pantalla interior de SENDA-MTB -->
+            <div class="relative bg-trail-950 rounded-[2rem] overflow-hidden border border-white/10">
+              
+              <!-- Barra de estado superior de la app -->
+              <div class="pt-9 pb-2.5 px-4 bg-trail-900/95 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-bold">
+                    VISTA DEMO
+                  </span>
+                  <span id="mock-route-title" class="text-xs font-display font-bold text-white truncate max-w-[125px]">
+                    Monte Castrove
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-300">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>GPS</span>
+                </div>
+              </div>
+
+              <!-- Mapa Topográfico Vectorial SVG Animado -->
+              <div class="relative h-56 bg-[#09120e] overflow-hidden">
+                <svg id="mock-map-svg" class="w-full h-full" viewBox="0 0 320 220" fill="none">
+                  <!-- Curvas de nivel topográficas -->
+                  <path d="M-20 40 Q 80 10, 170 45 T 340 30" stroke="#182c23" stroke-width="1.3" />
+                  <path d="M-20 75 Q 90 35, 185 75 T 340 65" stroke="#182c23" stroke-width="1.3" />
+                  <path d="M-20 115 Q 105 70, 195 110 T 340 105" stroke="#1e382c" stroke-width="1.4" />
+                  <path d="M-20 155 Q 110 115, 210 150 T 340 145" stroke="#182c23" stroke-width="1.3" />
+                  <path d="M-20 190 Q 95 160, 220 185 T 340 185" stroke="#182c23" stroke-width="1.3" />
+                  
+                  <!-- Curvas cerradas de cima -->
+                  <ellipse cx="235" cy="70" rx="52" ry="28" stroke="#1f3b2e" stroke-width="1.2" transform="rotate(-14 235 70)" />
+                  <ellipse cx="235" cy="70" rx="30" ry="15" stroke="#264939" stroke-width="1.2" transform="rotate(-14 235 70)" />
+                  <text x="223" y="73" fill="#4b7562" font-size="8" font-family="JetBrains Mono">612m</text>
+
+                  <!-- Pista secundaria -->
+                  <path d="M 15 195 C 75 170, 120 180, 185 155" stroke="#2b3a34" stroke-width="2" stroke-dasharray="4 4" />
+
+                  <!-- Track GPX completado -->
+                  <path id="mock-track-bg" d="M 32 180 C 75 165, 92 120, 145 112 C 195 104, 210 62, 278 44"
+                        stroke="rgba(16, 185, 129, 0.25)" stroke-width="6" stroke-linecap="round" />
+                  
+                  <!-- Track GPX activo animado -->
+                  <path id="mock-track-line" d="M 32 180 C 75 165, 92 120, 145 112 C 195 104, 210 62, 278 44"
+                        stroke="#10b981" stroke-width="3.2" stroke-linecap="round" class="route-flow" />
+
+                  <!-- Marcador Fuente de Agua Comunitaria -->
+                  <g transform="translate(182, 86)">
+                    <circle cx="0" cy="0" r="10" fill="#0ea5e9" fill-opacity="0.22" />
+                    <circle cx="0" cy="0" r="6" fill="#0284c7" stroke="#e0f2fe" stroke-width="1.5" />
+                    <path d="M0 -3 C2 -0.5, 2.5 1, 2.5 1.8 A2.5 2.5 0 0 1 -2.5 1.8 C-2.5 1, -2 -0.5, 0 -3 Z" fill="#ffffff" />
+                  </g>
+
+                  <!-- Marcador Posición Actual Ciclista -->
+                  <g id="mock-rider-pos" transform="translate(145, 112)">
+                    <circle cx="0" cy="0" r="14" fill="#f97316" class="gps-pulse" />
+                    <circle cx="0" cy="0" r="7" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+                  </g>
+                </svg>
+
+                <!-- Etiqueta flotante dentro del mapa -->
+                <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                  <span id="mock-water-label" class="text-[10px] font-mono text-slate-200">Fuente a 1.2 km</span>
+                </div>
+
+                <!-- Botón zoom/brújula simulado -->
+                <div class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-lg bg-trail-900/90 border border-white/15 flex items-center justify-center text-emerald-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Panel de Telemetría en Tiempo Real -->
+              <div class="p-3.5 bg-trail-900 border-t border-white/10 space-y-2.5">
+                
+                <!-- Velocidad Principal + Pendiente -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-2xl bg-trail-950 border border-emerald-500/25">
+                    <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Velocidad</span>
+                    <div class="flex items-baseline gap-1 mt-0.5">
+                      <span id="mock-speed" class="font-mono font-extrabold text-3xl text-white">24.8</span>
+                      <span class="text-xs font-mono text-emerald-400 font-bold">km/h</span>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-2xl bg-trail-950 border border-orange-500/25">
+                    <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Pendiente</span>
+                    <div class="flex items-baseline gap-1 mt-0.5">
+                      <span id="mock-grade" class="font-mono font-extrabold text-3xl text-orange-400">7.2</span>
+                      <span class="text-xs font-mono text-orange-300 font-bold">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Distancia y Desnivel Acumulado -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
+                    <span class="text-[11px] text-slate-400">Dist.</span>
+                    <span id="mock-dist" class="font-mono font-bold text-sm text-white">18.4 km</span>
+                  </div>
+                  <div class="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
+                    <span class="text-[11px] text-slate-400">Desnivel</span>
+                    <span id="mock-elev" class="font-mono font-bold text-sm text-emerald-400">+640 m</span>
+                  </div>
+                </div>
+
+                <!-- Mini perfil altimétrico inferior -->
+                <div class="pt-1">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+                    <span>PERFIL EN VIVO</span>
+                    <span id="mock-alt-now" class="text-emerald-400">Alt: 485 m</span>
+                  </div>
+                  <svg class="w-full h-9 rounded-lg bg-trail-950/90 border border-white/5" viewBox="0 0 260 36" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="miniElevGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+                      </linearGradient>
+                    </defs>
+                    <path id="mock-mini-area" d="M0 34 L35 28 L75 24 L115 14 L155 18 L195 7 L235 12 L260 4 L260 36 L0 36 Z" fill="url(#miniElevGrad)" />
+                    <path id="mock-mini-line" d="M0 34 L35 28 L75 24 L115 14 L155 18 L195 7 L235 12 L260 4" fill="none" stroke="#10b981" stroke-width="2" />
+                    <circle id="mock-mini-dot" cx="155" cy="18" r="3.5" fill="#f97316" stroke="#ffffff" stroke-width="1.2" />
+                  </svg>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-3 text-xs text-slate-400 font-mono">
+            Pulsa arriba para alternar telemetría en vivo
+          </p>
+        </div>
+
       </div>
-      <div class="hero-floating">
-        <div class="float-top"><span class="float-dot"></span> TU PRÓXIMA SALIDA</div>
-        <div class="float-title">Empieza donde<br>termina el asfalto.</div>
-        <div class="float-bottom"><span>EXPLORA SIN LÍMITES</span><span class="float-arrow">↗</span></div>
+    </div>
+  </section>
+
+
+<section id="caracteristicas" class="py-20 sm:py-28 relative"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="max-w-3xl mb-12 reveal"><span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">Herramientas para cada salida</span><h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-3 mb-4">Todo tu MTB. <span class="text-emerald-400">En un solo lugar.</span></h2><p class="text-slate-300 text-base leading-relaxed">Prepara tus rutas, sigue tu recorrido, guarda cada salida y consulta la información que necesitas antes, durante y después de pedalear.</p></div>
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 1. Mapas 100% Offline (Card destacada 2 cols en lg) -->
+        <div class="bento-card rounded-3xl p-7 lg:col-span-2 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                  <line x1="8" y1="2" x2="8" y2="18" />
+                  <line x1="16" y1="6" x2="16" y2="22" />
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 font-mono text-xs border border-emerald-500/20">
+                Soporte MBTiles
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mb-3">Mapas offline con MBTiles</h3>
+            <p class="text-slate-300 leading-relaxed max-w-2xl">
+              Carga los mapas de tus zonas de montaña en formato <code class="text-emerald-300 font-mono text-sm bg-white/5 px-1.5 py-0.5 rounded">.mbtiles</code> y consulta las zonas descargadas aunque no tengas conexión. La disponibilidad depende de haber preparado previamente los mapas.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-3 text-xs font-mono text-slate-400">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5">Curvas de nivel</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5">Senderos singletrack</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5">Sin conexión tras descargar</span>
+          </div>
+        </div>
+
+        <!-- 2. Registro GPS de tus salidas -->
+        <div class="bento-card rounded-3xl p-7 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Tracking GPS en Tiempo Real</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Graba tus recorridos y consulta datos como distancia, velocidad, tiempo y desnivel durante la actividad.
+          </p>
+        </div>
+
+        <!-- 3. Altitud y desnivel -->
+        <div class="bento-card rounded-3xl p-7 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Perfil Altimétrico Dinámico</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Consulta el perfil de elevación y los datos de ascenso y descenso para entender mejor el terreno y tu recorrido.
+          </p>
+        </div>
+
+        <!-- 4. Puntos de interés -->
+        <div class="bento-card rounded-3xl p-7 reveal">
+          <div class="flex items-center justify-between mb-6">            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 font-mono text-[11px] border border-sky-500/20">
+              Comunidad
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Mapa de Fuentes de Agua</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Consulta puntos útiles para tus salidas, como albergues, farmacias, talleres de mecánica y cafeterías, además de fuentes y otros lugares compartidos.
+          </p>
+        </div>
+
+        <!-- 5. Importación y Reproducción GPX -->
+        <div class="bento-card rounded-3xl p-7 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="M9 15l2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Rutas e importación GPX</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Importa recorridos GPX, consulta su trazado y síguelos sobre el mapa. La navegación puede avisarte cuando te alejas del recorrido.
+          </p>
+        </div>
+
+        <!-- 6. Historial y estadísticas -->
+        <div class="bento-card rounded-3xl p-7 lg:col-span-2 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-white">Estadísticas Semanales y Mensuales</h3>
+                <p class="text-slate-400 text-sm">Analiza tu evolución y volumen de entrenamiento</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-xs">
+              <div class="px-3 py-1.5 rounded-xl bg-trail-950 border border-white/10">
+                <span class="text-slate-400">RESUMEN</span> <strong class="text-emerald-400">DEMO</strong>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-trail-950 border border-white/10">
+                <span class="text-slate-400">DATOS</span> <strong class="text-orange-400">DE EJEMPLO</strong>
+              </div>
+            </div>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Guarda tus actividades y revisa el historial, los kilómetros recorridos, el tiempo sobre la bicicleta y el desnivel acumulado.
+          </p>
+        </div>
+
+        <!-- 7. Sensores Bluetooth -->
+        <div class="bento-card rounded-3xl p-7 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Sensores Bluetooth BLE</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Conecta sensores Bluetooth compatibles, como pulsómetros y sensores de velocidad o cadencia, para registrar más datos durante tus salidas.
+          </p>
+        </div>
+
+
+<div class="bento-card rounded-3xl p-7 reveal"><div class="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-6"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19 9 5l6 14 5-14"/><path d="M3 19h18"/></svg></div><h3 class="font-display font-bold text-xl text-white mb-3">Navegación y seguimiento</h3><p class="text-slate-400 text-sm leading-relaxed">Sigue recorridos preparados o importados y mantén el trazado a la vista mientras avanzas por la ruta.</p></div><div class="bento-card rounded-3xl p-7 reveal"><div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-6"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6m0-4c.8-.6 1.8-1 3-1 2.8 0 5 2.2 5 5"/></svg></div><h3 class="font-display font-bold text-xl text-white mb-3">Amigos y grupos</h3><p class="text-slate-400 text-sm leading-relaxed">Conecta con otros usuarios, organiza actividades en grupo y comparte la ubicación durante las salidas compatibles.</p></div>
       </div>
-      <div class="hero-index"><span>01</span><span>DESCUBRE · REGISTRA · COMPARTE</span></div>
-      <div class="hero-scroll">SCROLL PARA EXPLORAR <span>↓</span></div>
-    </section>
+    </div>
+  </section>
 
-    <section class="manifesto section" id="experiencia">
-      <div class="section-label"><span>01</span> LA EXPERIENCIA SENDA</div>
-      <div class="manifesto-content"><h2>La montaña<br>no se mira.<br><em>Se vive.</em></h2><div class="manifesto-copy"><p class="large-copy">Senda MTB te acompaña antes, durante y después de cada salida.</p><p>Una experiencia que reúne tus rutas, tus datos y tu gente en un solo lugar. Menos complicaciones. Más tiempo sobre la bici.</p><a class="under-link" href="#funciones">Descubre lo que puedes hacer <span>↗</span></a></div></div>
-      <div class="manifesto-bottom"><span>PREPARA TU SALIDA</span><b>✳</b><span>DISFRUTA EL CAMINO</span><b>✳</b><span>REVIVE CADA RUTA</span></div>
-    </section>
-
-    <section class="features section" id="funciones">
-      <div class="section-head"><div><div class="section-label"><span>02</span> HERRAMIENTAS PARA CADA AVENTURA</div><h2>Todo tu MTB.<br><em>En una sola app.</em></h2></div><p>Desde la primera pedalada hasta el resumen de tu jornada. Lo importante, siempre a mano.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card card-wide">
-          <div class="card-image image-gps"><div class="map-lines"></div><svg class="route-svg" viewBox="0 0 600 250" aria-hidden="true"><path d="M28 202 C105 180 89 92 190 120 S306 205 365 123 482 35 570 58" fill="none" stroke="#b8f36b" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/><circle cx="28" cy="202" r="8" fill="#b8f36b"/><circle cx="570" cy="58" r="8" fill="#b8f36b"/></svg><div class="visual-chip"><span class="chip-pulse"></span> GPS ACTIVO</div><div class="visual-caption">SIGUE TU PROPIO CAMINO</div></div>
-          <div class="card-content"><div class="card-meta"><span>01 / ORIENTACIÓN</span><span class="icon-circle"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg></span></div><h3>GPS y navegación</h3><p>Registra tus salidas y sigue tus recorridos con orientación GPS.</p><a href="#descarga" class="card-link">Explorar función <span>↗</span></a></div>
-        </article>
-        <article class="feature-card">
-          <div class="card-image image-maps"><div class="map-tile tile-a"></div><div class="map-tile tile-b"></div><div class="map-tile tile-c"></div><div class="map-tile tile-d"></div><div class="map-pin"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><span class="offline-label">MAPAS OFFLINE</span></div>
-          <div class="card-content"><div class="card-meta"><span>02 / EXPLORACIÓN</span><span class="icon-circle"><svg viewBox="0 0 24 24"><path d="M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg></span></div><h3>Mapas y rutas</h3><p>Prepara recorridos y consulta mapas disponibles, también sin conexión cuando estén descargados.</p><a href="#descarga" class="card-link">Explorar función <span>↗</span></a></div>
-        </article>
-        <article class="feature-card">
-          <div class="card-image image-stats"><div class="stats-head"><span>RESUMEN DE ACTIVIDAD</span><b>↗</b></div><div class="stats-value">Tu evolución<span>en cada salida</span></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="chart-base"></div></div>
-          <div class="card-content"><div class="card-meta"><span>03 / PROGRESO</span><span class="icon-circle"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg></span></div><h3>Estadísticas e historial</h3><p>Revisa los datos de tus salidas, consulta tu evolución y vuelve a tus rutas guardadas.</p><a href="#descarga" class="card-link">Explorar función <span>↗</span></a></div>
-        </article>
-        <article class="feature-card">
-          <div class="card-image image-poi"><div class="poi-road"></div><span class="poi-marker poi-one">+</span><span class="poi-marker poi-two">⌂</span><span class="poi-marker poi-three">⚒</span><span class="poi-marker poi-four">☕</span><div class="poi-caption">SERVICIOS EN TU CAMINO</div></div>
-          <div class="card-content"><div class="card-meta"><span>04 / EN EL CAMINO</span><span class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a7 7 0 1 1 14 0c0 6.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2"/></svg></span></div><h3>Puntos de interés</h3><p>Encuentra alojamientos, farmacias, talleres y cafeterías útiles para tus salidas.</p><a href="#descarga" class="card-link">Explorar función <span>↗</span></a></div>
-        </article>
+  <!-- ===================================================================== -->
+  <!-- 4. SECCIÓN INTERACTIVA DE PERFIL DE ELEVACIÓN & TELEMETRÍA            -->
+  <!-- ===================================================================== -->
+  <section id="telemetria" class="py-20 sm:py-28 bg-trail-900/60 border-y border-white/5 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-orange-400 font-bold">Ejemplo interactivo de altimetría</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+            Anticipa cada rampa antes de llegar.
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl">
+          Explora este perfil de demostración para ver cómo se presentan la distancia, la altitud y la pendiente de un recorrido. Los datos mostrados son ilustrativos.
+        </p>
       </div>
-    </section>
 
-    <section class="community" id="comunidad">
-      <div class="community-image"><div class="community-stamp">RIDE<br>TOGETHER<span>✳</span></div></div>
-      <div class="community-content"><div class="section-label"><span>03</span> EL CAMINO SE COMPARTE</div><h2>Mejor en<br><em>compañía.</em></h2><p>Conecta con otros ciclistas, organiza salidas en grupo y comparte la aventura. Porque hay caminos que se disfrutan aún más cuando se recorren juntos.</p><div class="community-points"><div><span class="point-icon">↗</span><span>Amigos y grupos</span></div><div><span class="point-icon">◎</span><span>Salidas compartidas</span></div><div><span class="point-icon">⌖</span><span>Ubicación en directo en actividades compatibles</span></div></div></div>
-    </section>
+      <!-- Widget Interactivo de Elevación -->
+      <div class="rounded-3xl bg-trail-950 border border-white/10 p-5 sm:p-8 shadow-2xl reveal">
+        
+        <!-- Cabecera de telemetría dinámica -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+          <div class="p-4 rounded-2xl bg-trail-900 border border-white/5">
+            <span class="text-xs font-mono text-slate-400 block">DISTANCIA (DEMO)</span>
+            <span id="elev-km" class="font-mono font-extrabold text-2xl sm:text-3xl text-white mt-1 block">14.5 km</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-trail-900 border border-white/5">
+            <span class="text-xs font-mono text-slate-400 block">ALTITUD (DEMO)</span>
+            <span id="elev-alt" class="font-mono font-extrabold text-2xl sm:text-3xl text-emerald-400 mt-1 block">542 m</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-trail-900 border border-white/5">
+            <span class="text-xs font-mono text-slate-400 block">PENDIENTE (DEMO)</span>
+            <span id="elev-slope" class="font-mono font-extrabold text-2xl sm:text-3xl text-orange-400 mt-1 block">+9.4 %</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-trail-900 border border-white/5">
+            <span class="text-xs font-mono text-slate-400 block">SECTOR (DEMO)</span>
+            <span id="elev-sector" class="font-display font-bold text-base sm:text-lg text-slate-200 mt-2 block truncate">Subida Cortafuegos</span>
+          </div>
+        </div>
 
-    <section class="future section" id="evolucion">
-      <div class="section-head"><div><div class="section-label"><span>04</span> ESTO NO SE DETIENE</div><h2>Seguimos<br><em>abriendo camino.</em></h2></div><p>Senda MTB evoluciona con nuevas ideas y herramientas que iremos incorporando progresivamente.</p></div>
-      <div class="future-grid">
-        <article><div class="future-icon"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z"/></svg></div><span>EN EVOLUCIÓN</span><h3>Tu garaje de bicicletas</h3><p>Un espacio para reunir tus bicicletas, componentes y configuraciones.</p><b>01</b></article>
-        <article><div class="future-icon"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-8 5 16 3-8h4"/></svg></div><span>EN EVOLUCIÓN</span><h3>Entrenamiento conectado</h3><p>Más posibilidades para entrenar con sensores y dispositivos compatibles.</p><b>02</b></article>
-        <article><div class="future-icon"><svg viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-8"/><path d="M14 7h6v6"/></svg></div><span>EN EVOLUCIÓN</span><h3>Nuevas experiencias</h3><p>Seguimos ampliando las herramientas de planificación y comunidad.</p><b>03</b></article>
+        <!-- Contenedor Gráfico SVG Interactivo -->
+        <div class="relative select-none touch-none" id="elevation-chart-container">
+          <svg id="elevation-svg" class="w-full h-64 sm:h-80 overflow-visible cursor-crosshair" viewBox="0 0 1000 300" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chartFillGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.45" />
+                <stop offset="65%" stop-color="#10b981" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+              </linearGradient>
+              <linearGradient id="chartStrokeGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="48%" stop-color="#f97316" />
+                <stop offset="75%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+
+            <!-- Líneas horizontales de cota -->
+            <line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(255,255,255,0.06)" stroke-dasharray="6 6" />
+            <text x="8" y="44" fill="#64748b" font-size="11" font-family="JetBrains Mono">650 m</text>
+
+            <line x1="0" y1="130" x2="1000" y2="130" stroke="rgba(255,255,255,0.06)" stroke-dasharray="6 6" />
+            <text x="8" y="124" fill="#64748b" font-size="11" font-family="JetBrains Mono">450 m</text>
+
+            <line x1="0" y1="210" x2="1000" y2="210" stroke="rgba(255,255,255,0.06)" stroke-dasharray="6 6" />
+            <text x="8" y="204" fill="#64748b" font-size="11" font-family="JetBrains Mono">250 m</text>
+
+            <!-- Área y línea del perfil -->
+            <path id="elev-area-path" fill="url(#chartFillGradient)" />
+            <path id="elev-line-path" fill="none" stroke="url(#chartStrokeGradient)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Marcador Fuente de Agua en el perfil -->
+            <g id="chart-water-poi" transform="translate(560, 82)">
+              <circle cx="0" cy="0" r="11" fill="#0ea5e9" fill-opacity="0.25" />
+              <circle cx="0" cy="0" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+              <text x="0" y="-14" text-anchor="middle" fill="#38bdf8" font-size="11" font-family="JetBrains Mono" font-weight="bold">💧 Fuente (km 18.0)</text>
+            </g>
+
+            <!-- Guía vertical interactiva -->
+            <line id="elev-cursor-line" x1="450" y1="10" x2="450" y2="285" stroke="#f97316" stroke-width="2" stroke-dasharray="4 4" />
+            <circle id="elev-cursor-dot" cx="450" cy="112" r="7" fill="#f97316" stroke="#ffffff" stroke-width="2.5" />
+          </svg>
+
+          <!-- Eje X Kilómetros -->
+          <div class="flex justify-between text-xs font-mono text-slate-500 mt-2 px-1">
+            <span>0 km</span>
+            <span>8 km</span>
+            <span>16 km</span>
+            <span>24 km</span>
+            <span>32 km</span>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <section class="final-cta" id="descarga"><div class="cta-orb"></div><div class="cta-content"><div class="section-label"><span>05</span> TU PRÓXIMA SALIDA TE ESPERA</div><h2>Nos vemos<br><em>en la montaña.</em></h2><p>Descubre Senda MTB y acompáñanos en el camino.</p><span class="availability">Google Play · Disponible cuando se complete su publicación</span></div><div class="cta-mark"><span>S</span><i>✳</i><small>SENDA MTB</small></div></section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="footer"><a class="brand" href="#inicio"><span class="brand-symbol"><svg viewBox="0 0 40 40"><path d="M4 31 16 8l7 14 5-9 9 18H4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m13 31 8-12 8 12" fill="none" stroke="#b8f36b" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>SENDA<span class="brand-muted"> MTB</span></span></a><span class="footer-tagline">Hecha para disfrutar del camino.</span><div class="footer-links"><a href="#funciones">Funciones</a><a href="mailto:hola@senda-mtb.es">Contacto</a></div><small>© <span id="year"></span> SENDA MTB</small></footer>
-  <script src="script.js"></script>
+  <!-- ===================================================================== -->
+  <!-- 5. SECCIÓN 'DISEÑADA PARA LA MONTAÑA' (HERRAMIENTAS PARA LA MONTAÑA)         -->
+  <!-- ===================================================================== -->
+  <section id="mapas-offline" class="py-20 sm:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">Ingeniería Outdoor</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-5">
+            Pensada para acompañarte en cada salida.
+          </h2>
+          <p class="text-slate-300 leading-relaxed mb-6">
+            SENDA MTB reúne navegación, registro de actividad y herramientas de consulta en una interfaz pensada para usarla sobre la bicicleta.
+          </p>
+<div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-start gap-3.5"><svg class="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5h14v14H5zM9 9h6v6H9z" /></svg><div class="text-sm text-slate-200"><strong class="text-white block mb-0.5">Mapas preparados para salir</strong>Descarga o carga previamente los mapas compatibles para consultar esas zonas cuando no tengas conexión.</div></div>
+
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 reveal">
+          
+          <!-- Pilar 1 -->
+          <div class="p-6 rounded-3xl bg-trail-900 border border-white/10">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Alto Contraste Bajo el Sol</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Tipografía monoespaciada de gran tamaño y paleta de alto contraste diseñada para leerse de un vistazo en pleno descenso o a plena luz solar.
+            </p>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="p-6 rounded-3xl bg-trail-900 border border-white/10">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="2" y="7" width="16" height="10" rx="2" ry="2" />
+                <line x1="22" y1="11" x2="22" y2="13" />
+                <line x1="6" y1="11" x2="10" y2="11" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Mapas descargados</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Consulta los mapas que hayas preparado previamente, incluso en zonas sin cobertura de datos.
+            </p>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="p-6 rounded-3xl bg-trail-900 border border-white/10">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Modo Manillar (Wake Lock)</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Mantiene la pantalla activa automáticamente mientras grabas una ruta para que no tengas que soltar el manillar ni desbloquear el móvil con guantes.
+            </p>
+          </div>
+
+          <!-- Pilar 4 -->
+          <div class="p-6 rounded-3xl bg-trail-900 border border-white/10">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Tus rutas e historial</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Revisa tus actividades guardadas y utiliza las opciones disponibles en la app para gestionar y compartir tus recorridos.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<section id="comunidad" class="py-20 sm:py-28 bg-trail-900/70 border-y border-white/5 relative overflow-hidden"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"><div class="reveal"><span class="text-xs font-mono uppercase tracking-widest text-orange-400 font-bold">El camino también se comparte</span><h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-3 mb-5">Pedalea conectado.<br><span class="text-emerald-400">Disfruta en grupo.</span></h2><p class="text-slate-300 leading-relaxed">La comunidad de SENDA MTB permite conectar con amigos y grupos, compartir actividades y utilizar las funciones de ubicación en directo cuando la salida lo permite.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 reveal"><div class="bento-card rounded-3xl p-6"><div class="text-emerald-400 text-2xl mb-4">◎</div><h3 class="font-display font-bold text-lg text-white mb-2">Amigos</h3><p class="text-sm text-slate-400">Conecta con otros ciclistas y mantén tu red MTB.</p></div><div class="bento-card rounded-3xl p-6"><div class="text-orange-400 text-2xl mb-4">⌖</div><h3 class="font-display font-bold text-lg text-white mb-2">Grupos y salidas</h3><p class="text-sm text-slate-400">Organiza recorridos y comparte la actividad con el grupo.</p></div><div class="bento-card rounded-3xl p-6 sm:col-span-2"><div class="text-sky-400 text-2xl mb-4">↗</div><h3 class="font-display font-bold text-lg text-white mb-2">Ubicación compartida</h3><p class="text-sm text-slate-400">Consulta la posición de los participantes durante las actividades que tengan activada esta función.</p></div></div></div></section><section id="evolucion" class="py-20 sm:py-28 relative"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="max-w-3xl mb-12 reveal"><span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">Lo que viene</span><h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-3 mb-4">Seguimos <span class="text-emerald-400">abriendo camino.</span></h2><p class="text-slate-300">Algunas ideas forman parte de la evolución del proyecto y todavía no deben confundirse con funciones disponibles.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div class="bento-card rounded-3xl p-7"><span class="text-orange-400 text-xs font-mono">EN DESARROLLO / PLANIFICADO</span><h3 class="font-display font-bold text-xl text-white mt-3 mb-2">Garaje de bicicletas</h3><p class="text-slate-400 text-sm">Un espacio para registrar tus bicicletas, componentes y configuraciones.</p></div><div class="bento-card rounded-3xl p-7"><span class="text-orange-400 text-xs font-mono">IDEA DE EVOLUCIÓN</span><h3 class="font-display font-bold text-xl text-white mt-3 mb-2">Entrenamiento conectado</h3><p class="text-slate-400 text-sm">Ampliar la experiencia con rodillo y sensores compatibles, con una propuesta de entrenamiento virtual.</p></div></div></div></section>
+
+<section id="descargar" class="py-20 sm:py-28 relative border-t border-white/5 bg-gradient-to-b from-trail-950 to-trail-900"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal"><span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">SENDA MTB</span><h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-3 mb-5">Tu próxima salida<br><span class="text-emerald-400">empieza aquí.</span></h2><p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">Estamos preparando la presentación pública de la aplicación. Añadiremos aquí el enlace oficial de descarga cuando esté disponible.</p><a href="#caracteristicas" class="inline-flex items-center gap-3 mt-8 px-7 py-4 rounded-2xl font-display font-bold text-base bg-emerald-500 hover:bg-emerald-400 text-trail-950 shadow-lg shadow-emerald-500/25 transition-all">Volver a las funciones <span>↑</span></a></div></section>
+
+<footer class="bg-trail-950 border-t border-white/10 py-10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center"><svg class="w-5 h-5 text-trail-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg></div><span class="font-display font-extrabold text-white text-lg">SENDA-<span class="text-emerald-400">MTB</span></span></div><nav class="flex flex-wrap justify-center gap-5 text-sm text-slate-400"><a href="#caracteristicas" class="hover:text-emerald-400">Funciones</a><a href="#telemetria" class="hover:text-emerald-400">Altimetría</a><a href="#comunidad" class="hover:text-emerald-400">Comunidad</a><a href="#evolucion" class="hover:text-emerald-400">Evolución</a></nav><span class="text-xs text-slate-500">© 2026 SENDA MTB</span></div></footer>
+
+  <script>
+    // 1. Menú móvil desplegable
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
+      });
+    }
+
+    // Cerrar menú móvil al hacer clic en un enlace
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 2. Simulación interactiva del Mockup de Smartphone en el Hero
+    const mockupRoutes = [
+      {
+        title: 'Monte Castrove',
+        speed: '24.8',
+        grade: '7.2',
+        dist: '18.4 km',
+        elev: '+640 m',
+        altNow: 'Alt: 485 m',
+        water: 'Fuente a 1.2 km',
+        trackPath: 'M 32 180 C 75 165, 92 120, 145 112 C 195 104, 210 62, 278 44',
+        riderX: 145,
+        riderY: 112,
+        miniLine: 'M0 34 L35 28 L75 24 L115 14 L155 18 L195 7 L235 12 L260 4',
+        miniArea: 'M0 34 L35 28 L75 24 L115 14 L155 18 L195 7 L235 12 L260 4 L260 36 L0 36 Z',
+        dotX: 155,
+        dotY: 18
+      },
+      {
+        title: 'Descenso Técnico',
+        speed: '38.6',
+        grade: '-11.4',
+        dist: '26.1 km',
+        elev: '+890 m',
+        altNow: 'Alt: 310 m',
+        water: 'Fuente en Meta',
+        trackPath: 'M 38 42 C 95 55, 115 105, 178 134 C 225 155, 250 175, 285 188',
+        riderX: 178,
+        riderY: 134,
+        miniLine: 'M0 6 L40 9 L85 14 L130 19 L175 23 L215 28 L260 33',
+        miniArea: 'M0 6 L40 9 L85 14 L130 19 L175 23 L215 28 L260 33 L260 36 L0 36 Z',
+        dotX: 175,
+        dotY: 23
+      }
+    ];
+
+    function switchMockupRoute(index) {
+      const r = mockupRoutes[index];
+      if (!r) return;
+
+      document.getElementById('mock-route-title').textContent = r.title;
+      document.getElementById('mock-speed').textContent = r.speed;
+      document.getElementById('mock-grade').textContent = r.grade;
+      document.getElementById('mock-dist').textContent = r.dist;
+      document.getElementById('mock-elev').textContent = r.elev;
+      document.getElementById('mock-alt-now').textContent = r.altNow;
+      document.getElementById('mock-water-label').textContent = r.water;
+
+      document.getElementById('mock-track-bg').setAttribute('d', r.trackPath);
+      document.getElementById('mock-track-line').setAttribute('d', r.trackPath);
+      document.getElementById('mock-rider-pos').setAttribute('transform', `translate(${r.riderX}, ${r.riderY})`);
+
+      document.getElementById('mock-mini-line').setAttribute('d', r.miniLine);
+      document.getElementById('mock-mini-area').setAttribute('d', r.miniArea);
+      document.getElementById('mock-mini-dot').setAttribute('cx', r.dotX);
+      document.getElementById('mock-mini-dot').setAttribute('cy', r.dotY);
+
+      // Estilos botones activos
+      const btn1 = document.getElementById('btn-route-1');
+      const btn2 = document.getElementById('btn-route-2');
+      if (index === 0) {
+        btn1.className = 'px-3.5 py-2 rounded-xl text-xs font-display font-bold transition-all bg-emerald-500 text-trail-950 shadow';
+        btn2.className = 'px-3.5 py-2 rounded-xl text-xs font-display font-bold transition-all text-slate-300 hover:text-white';
+      } else {
+        btn2.className = 'px-3.5 py-2 rounded-xl text-xs font-display font-bold transition-all bg-orange-500 text-trail-950 shadow';
+        btn1.className = 'px-3.5 py-2 rounded-xl text-xs font-display font-bold transition-all text-slate-300 hover:text-white';
+      }
+    }
+
+    // 3. Widget Interactivo de Perfil Altimétrico
+    const elevationProfile = [
+      { km: 0.0, alt: 165, slope: '+2.1 %', sector: 'Salida Pista Forestal' },
+      { km: 2.0, alt: 210, slope: '+4.5 %', sector: 'Senda del Río' },
+      { km: 4.0, alt: 285, slope: '+6.8 %', sector: 'Pinar Alto' },
+      { km: 6.0, alt: 330, slope: '+3.2 %', sector: 'Mirador Sur' },
+      { km: 8.0, alt: 310, slope: '-2.0 %', sector: 'Enlace Rápido' },
+      { km: 10.0, alt: 395, slope: '+8.5 %', sector: 'Rampa de Piedra' },
+      { km: 12.0, alt: 470, slope: '+7.9 %', sector: 'Cuerda Norte' },
+      { km: 14.5, alt: 542, slope: '+9.4 %', sector: 'Subida Cortafuegos' },
+      { km: 16.5, alt: 618, slope: '+11.2 %', sector: 'Cresta Cimera' },
+      { km: 18.0, alt: 590, slope: '-3.1 %', sector: 'Fuente del Roble' },
+      { km: 20.0, alt: 635, slope: '+5.4 %', sector: 'Antenas Cumbre' },
+      { km: 22.5, alt: 510, slope: '-9.8 %', sector: 'Trialera Endurera' },
+      { km: 25.0, alt: 390, slope: '-11.5 %', sector: 'Descenso Raíces' },
+      { km: 27.5, alt: 295, slope: '-7.4 %', sector: 'Singletrack Bosque' },
+      { km: 30.0, alt: 220, slope: '-4.2 %', sector: 'Camino del Valle' },
+      { km: 32.0, alt: 175, slope: '-2.8 %', sector: 'Llegada / Meta' }
+    ];
+
+    const svgWidth = 1000;
+    const svgHeight = 300;
+    const minAlt = 140;
+    const maxAlt = 670;
+
+    function altToY(alt) {
+      const ratio = (alt - minAlt) / (maxAlt - minAlt);
+      return svgHeight - 20 - ratio * (svgHeight - 50);
+    }
+
+    // Construir el path SVG a partir de los datos
+    const chartPoints = elevationProfile.map((pt, idx) => {
+      const x = (idx / (elevationProfile.length - 1)) * svgWidth;
+      const y = altToY(pt.alt);
+      return { x, y, ...pt };
+    });
+
+    const lineD = chartPoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    const areaD = `${lineD} L ${svgWidth} ${svgHeight} L 0 ${svgHeight} Z`;
+
+    document.getElementById('elev-line-path').setAttribute('d', lineD);
+    document.getElementById('elev-area-path').setAttribute('d', areaD);
+
+    // Colocar el POI de la fuente en el punto km 18.0 (índice 9)
+    const waterPoint = chartPoints[9];
+    document.getElementById('chart-water-poi').setAttribute('transform', `translate(${waterPoint.x}, ${waterPoint.y})`);
+
+    const chartContainer = document.getElementById('elevation-chart-container');
+    const cursorLine = document.getElementById('elev-cursor-line');
+    const cursorDot = document.getElementById('elev-cursor-dot');
+
+    function updateElevationCursor(clientX) {
+      const rect = chartContainer.getBoundingClientRect();
+      let relX = (clientX - rect.left) / rect.width;
+      relX = Math.max(0, Math.min(1, relX));
+
+      const exactIdx = relX * (chartPoints.length - 1);
+      const lowIdx = Math.floor(exactIdx);
+      const highIdx = Math.min(chartPoints.length - 1, lowIdx + 1);
+      const t = exactIdx - lowIdx;
+
+      const p1 = chartPoints[lowIdx];
+      const p2 = chartPoints[highIdx];
+
+      const interpX = p1.x + (p2.x - p1.x) * t;
+      const interpY = p1.y + (p2.y - p1.y) * t;
+      const interpKm = (p1.km + (p2.km - p1.km) * t).toFixed(1);
+      const interpAlt = Math.round(p1.alt + (p2.alt - p1.alt) * t);
+      const activePoint = t < 0.5 ? p1 : p2;
+
+      cursorLine.setAttribute('x1', interpX);
+      cursorLine.setAttribute('x2', interpX);
+      cursorDot.setAttribute('cx', interpX);
+      cursorDot.setAttribute('cy', interpY);
+
+      document.getElementById('elev-km').textContent = `${interpKm} km`;
+      document.getElementById('elev-alt').textContent = `${interpAlt} m`;
+      document.getElementById('elev-slope').textContent = activePoint.slope;
+      document.getElementById('elev-sector').textContent = activePoint.sector;
+    }
+
+    // Posición inicial del cursor en km 14.5
+    const initPt = chartPoints[7];
+    cursorLine.setAttribute('x1', initPt.x);
+    cursorLine.setAttribute('x2', initPt.x);
+    cursorDot.setAttribute('cx', initPt.x);
+    cursorDot.setAttribute('cy', initPt.y);
+
+    chartContainer.addEventListener('mousemove', (e) => updateElevationCursor(e.clientX));
+    chartContainer.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        updateElevationCursor(e.touches[0].clientX);
+      }
+    }, { passive: true });
+    chartContainer.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        updateElevationCursor(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    // 4. Animaciones sutiles al hacer scroll (IntersectionObserver)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+
+  </script>
 </body>
 </html>
