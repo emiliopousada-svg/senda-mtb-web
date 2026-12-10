@@ -1,20 +1,22 @@
-# Senda MTB — web oficial
+# Senda MTB — web escaparate
 
-Web escaparate estática de Senda MTB, separada del repositorio de la aplicación.
+Web estática de presentación de SENDA MTB, separada del repositorio de la aplicación y de su backend.
 
 ## Vista previa
 
-Esta primera versión se encuentra en la rama `design/landing-page-preview`. No está publicada todavía.
+La versión de trabajo se mantiene en la rama `design/landing-page-preview`. La página conserva el diseño visual del HTML original y presenta las funciones actuales separadas de las ideas futuras.
 
-## Publicación prevista
+## Publicación
 
-- Repositorio público: `emiliopousada-svg/senda-mtb-web`
-- Alojamiento previsto: GitHub Pages.
-- Dominio previsto: `https://senda-mtb.es` (DNS en Nominalia).
-- Backend de la aplicación: permanece en `mtbpro.ddns.net`; esta web no modifica ni sustituye esos servicios.
+- Repositorio: `emiliopousada-svg/senda-mtb-web`
+- Publicación de prueba: GitHub Pages desde `design/landing-page-preview`.
+- Dominio previsto: `https://senda-mtb.es` (DNS en Nominalia, pendiente de configuración).
+- Backend de la aplicación: `mtbpro.ddns.net`; esta web no modifica ni sustituye esos servicios.
 
-## Antes de publicar
+## Criterios de contenido
 
-Hay que revisar el contenido y confirmar qué funciones están disponibles en la versión pública de la app. Las secciones marcadas «En evolución» no se presentan como funciones ya disponibles.
-
-La política de privacidad y la página de solicitud de eliminación de cuenta se añadirán cuando se hayan confirmado los datos legales del responsable, los datos de contacto y el procedimiento definitivo. No se debe usar esta versión como cumplimiento legal final de Google Play sin esa revisión.
+- GPS, registro de actividad, mapas MBTiles descargados, rutas GPX, altimetría, historial, estadísticas, puntos de interés, comunidad y sensores Bluetooth se describen como capacidades del proyecto.
+- Garaje de bicicletas y entrenamiento virtual se muestran como evolución prevista, no como funciones disponibles.
+- Las pantallas interactivas de la web son demostraciones visuales; no están conectadas a datos reales de la app.
+- No se presenta una ficha de Google Play ni se promete una descarga hasta que exista el enlace oficial.
+- La política de privacidad y la información legal se añadirán cuando se hayan confirmado los datos del responsable y los procedimientos definitivos.
