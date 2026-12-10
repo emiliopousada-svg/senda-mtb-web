@@ -3,69 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101311">
-  <meta name="description" content="Senda MTB: explora rutas, registra tus salidas, consulta tus estadísticas y comparte aventuras en bicicleta de montaña.">
-  <title>Senda MTB — Cada ruta cuenta</title>
+  <meta name="theme-color" content="#0b100e">
+  <meta name="description" content="Senda MTB: rutas, GPS, mapas, estadísticas y comunidad para vivir cada aventura en bicicleta de montaña.">
+  <title>Senda MTB — Tu próxima aventura empieza aquí</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="header">
     <a class="brand" href="#inicio" aria-label="Senda MTB, inicio">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M4 31 16 11l7 11 5-8 10 17H4Z"/><path d="m13 31 8-12 8 12" class="cut"/></svg></span>
-      <span>SENDA<span class="brand-light"> MTB</span></span>
+      <span class="brand-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 31 16 8l7 14 5-9 9 18H4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m13 31 8-12 8 12" fill="none" stroke="#b8f36b" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span>SENDA<span class="brand-muted"> MTB</span></span>
     </a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a href="#experiencia">La experiencia</a><a href="#funciones">Funciones</a><a href="#comunidad">Comunidad</a><a href="#evolucion">En evolución</a>
-      <a class="nav-cta" href="#descarga">Descubrir la app <span>↗</span></a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#funciones">Funciones</a><a href="#comunidad">Comunidad</a><a href="#evolucion">Evolución</a>
+      <a class="nav-button" href="#descarga">Descubre la app <span>↗</span></a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="hero-grid"></div>
+      <div class="hero-photo"></div><div class="hero-shade"></div>
       <div class="hero-content">
-        <p class="eyebrow"><span class="live-dot"></span> TU COMPAÑERA DE AVENTURAS MTB</p>
-        <h1>Cada ruta.<br><em>Una nueva</em><br>historia.</h1>
-        <p class="hero-copy">Planifica, explora y registra tus salidas en bicicleta. Todo lo que necesitas para vivir el MTB, desde el primer kilómetro hasta el último sendero.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#funciones">Explorar funciones <span>↘</span></a><a class="text-link" href="#experiencia">Conoce Senda MTB <span>→</span></a></div>
-        <div class="hero-proof"><span class="proof-icon">⌁</span><span>Rutas · GPS · Mapas · Comunidad</span></div>
+        <div class="eyebrow"><span class="pulse"></span> HECHA PARA SALIR AHÍ FUERA</div>
+        <h1>Tu ruta.<br><span>Tu ritmo.</span><br>Tu aventura.</h1>
+        <p class="hero-lead">Todo lo que necesitas para vivir el MTB: prepara tus recorridos, sigue tu actividad y comparte el camino.</p>
+        <div class="hero-actions"><a class="btn-primary" href="#funciones">Explorar Senda MTB <span>↗</span></a><a class="btn-quiet" href="#experiencia">Conoce la experiencia <span>↓</span></a></div>
+        <div class="hero-tags"><span><i>⌖</i> GPS y rutas</span><span><i>▧</i> Mapas</span><span><i>⌁</i> Comunidad</span></div>
       </div>
-      <div class="hero-art" aria-label="Ilustración de montañas y recorrido de bicicleta">
-        <div class="sun"></div><div class="ridge ridge-back"></div><div class="ridge ridge-front"></div>
-        <div class="route-line"><span class="route-pin">●</span></div>
-        <div class="elevation-card"><span>RECORRIDO</span><strong>Tu próxima aventura</strong><div class="elevation-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Explora a tu ritmo</small></div>
-        <div class="art-label">42° · 8° · 0°<span>ENCUENTRA TU SENDA</span></div>
+      <div class="hero-floating">
+        <div class="float-top"><span class="float-dot"></span> TU PRÓXIMA SALIDA</div>
+        <div class="float-title">Empieza donde<br>termina el asfalto.</div>
+        <div class="float-bottom"><span>EXPLORA SIN LÍMITES</span><span class="float-arrow">↗</span></div>
       </div>
-      <div class="hero-bottom"><span>01 / PEDALEA A TU MANERA</span><span>DISEÑADA PARA SALIR AHÍ FUERA ↓</span></div>
+      <div class="hero-index"><span>01</span><span>DESCUBRE · REGISTRA · COMPARTE</span></div>
+      <div class="hero-scroll">SCROLL PARA EXPLORAR <span>↓</span></div>
     </section>
 
-    <section class="intro section-wrap" id="experiencia">
-      <div class="section-kicker">01 — LA EXPERIENCIA</div>
-      <div class="intro-main"><h2>Menos pantalla.<br><span>Más montaña.</span></h2><p>Senda MTB nace para acompañarte antes, durante y después de cada salida. Una experiencia pensada para que tengas tus rutas, tus datos y tu comunidad en un mismo lugar.</p></div>
-      <div class="intro-stats"><div><strong>01</strong><span>PREPARA<br>TU SALIDA</span></div><div><strong>02</strong><span>DISFRUTA<br>EL CAMINO</span></div><div><strong>03</strong><span>REVIVE<br>CADA RUTA</span></div></div>
+    <section class="manifesto section" id="experiencia">
+      <div class="section-label"><span>01</span> LA EXPERIENCIA SENDA</div>
+      <div class="manifesto-content"><h2>La montaña<br>no se mira.<br><em>Se vive.</em></h2><div class="manifesto-copy"><p class="large-copy">Senda MTB te acompaña antes, durante y después de cada salida.</p><p>Una experiencia que reúne tus rutas, tus datos y tu gente en un solo lugar. Menos complicaciones. Más tiempo sobre la bici.</p><a class="under-link" href="#funciones">Descubre lo que puedes hacer <span>↗</span></a></div></div>
+      <div class="manifesto-bottom"><span>PREPARA TU SALIDA</span><b>✳</b><span>DISFRUTA EL CAMINO</span><b>✳</b><span>REVIVE CADA RUTA</span></div>
     </section>
 
-    <section class="features section-wrap" id="funciones">
-      <div class="section-heading"><div><div class="section-kicker">02 — TODO EN UNA APP</div><h2>Tu mundo MTB,<br><span>conectado.</span></h2></div><p>Herramientas para preparar tus aventuras, orientarte sobre el terreno y conocer mejor cada salida.</p></div>
+    <section class="features section" id="funciones">
+      <div class="section-head"><div><div class="section-label"><span>02</span> HERRAMIENTAS PARA CADA AVENTURA</div><h2>Todo tu MTB.<br><em>En una sola app.</em></h2></div><p>Desde la primera pedalada hasta el resumen de tu jornada. Lo importante, siempre a mano.</p></div>
       <div class="feature-grid">
-        <article class="feature-card feature-map"><div class="feature-top"><span>01 / ORIENTACIÓN</span><span class="feature-symbol">⌖</span></div><div class="map-visual"><div class="map-contour c1"></div><div class="map-contour c2"></div><div class="map-contour c3"></div><svg viewBox="0 0 360 160" aria-hidden="true"><path d="M18 127 C65 105 60 45 122 67 S190 130 226 81 286 20 341 42" fill="none" stroke="#f28a45" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 7"/><circle cx="18" cy="127" r="6" fill="#f28a45"/><circle cx="341" cy="42" r="6" fill="#f28a45"/></svg></div><h3>GPS y navegación</h3><p>Registra tus salidas y sigue tus recorridos con orientación GPS.</p><a href="#descarga" class="card-link">Descubrir más ↗</a></article>
-        <article class="feature-card"><div class="feature-top"><span>02 / EXPLORACIÓN</span><span class="feature-symbol">◫</span></div><div class="offline-visual"><div class="tile t1"></div><div class="tile t2"></div><div class="tile t3"></div><div class="tile t4"></div><div class="tile t5"></div><div class="offline-pin">⌖</div><span class="offline-tag">OFFLINE</span></div><h3>Mapas y rutas</h3><p>Prepara tus recorridos y consulta mapas disponibles para tus aventuras, incluso sin conexión cuando estén descargados.</p><a href="#descarga" class="card-link">Descubrir más ↗</a></article>
-        <article class="feature-card"><div class="feature-top"><span>03 / PROGRESO</span><span class="feature-symbol">⌁</span></div><div class="stats-visual"><div class="stat-number">+<b>1.240</b><small>m de desnivel</small></div><div class="bars"><i style="height:25%"></i><i style="height:42%"></i><i style="height:34%"></i><i style="height:65%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:73%"></i><i style="height:88%"></i></div></div><h3>Estadísticas e historial</h3><p>Revisa los datos de tus salidas, consulta tu evolución y vuelve a tus rutas guardadas.</p><a href="#descarga" class="card-link">Descubrir más ↗</a></article>
-        <article class="feature-card"><div class="feature-top"><span>04 / EN EL CAMINO</span><span class="feature-symbol">＋</span></div><div class="poi-visual"><span class="poi p1">✚</span><span class="poi p2">⌂</span><span class="poi p3">⚒</span><span class="poi p4">☕</span><div class="poi-path"></div></div><h3>Puntos de interés</h3><p>Localiza servicios útiles para tus salidas, como alojamientos, farmacias, talleres y cafeterías.</p><a href="#descarga" class="card-link">Descubrir más ↗</a></article>
+        <article class="feature-card card-wide">
+          <div class="card-image image-gps"><div class="map-lines"></div><svg class="route-svg" viewBox="0 0 600 250" aria-hidden="true"><path d="M28 202 C105 180 89 92 190 120 S306 205 365 123 482 35 570 58" fill="none" stroke="#b8f36b" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/><circle cx="28" cy="202" r="8" fill="#b8f36b"/><circle cx="570" cy="58" r="8" fill="#b8f36b"/></svg><div class="visual-chip"><span class="chip-pulse"></span> GPS ACTIVO</div><div class="visual-caption">SIGUE TU PROPIO CAMINO</div></div>
+          <div class="card-content"><div class="card-meta"><span>01 / ORIENTACIÓN</span><span class="icon-circle"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg></span></div><h3>GPS y navegación</h3><p>Registra tus salidas y sigue tus recorridos con orientación GPS.</p><a href="#descarga" class="card-link">Explorar función <span>↗</span></a></div>
+        </article>
+        <article class="feature-card">
+          <div class="card-image image-maps"><div class="map-tile tile-a"></div><div class="map-tile tile-b"></div><div class="map-tile tile-c"></div><div class="map-tile tile-d"></div><div class="map-pin"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><span class="offline-label">MAPAS OFFLINE</span></div>
+          <div class="card-content"><div class="card-meta"><span>02 / EXPLORACIÓN</span><span class="icon-circle"><svg viewBox="0 0 24 24"><path d="M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg></span></div><h3>Mapas y rutas</h3><p>Prepara recorridos y consulta mapas disponibles, también sin conexión cuando estén descargados.</p><a href="#descarga" class="card-link">Explorar función <span>↗</span></a></div>
+        </article>
+        <article class="feature-card">
+          <div class="card-image image-stats"><div class="stats-head"><span>RESUMEN DE ACTIVIDAD</span><b>↗</b></div><div class="stats-value">Tu evolución<span>en cada salida</span></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="chart-base"></div></div>
+          <div class="card-content"><div class="card-meta"><span>03 / PROGRESO</span><span class="icon-circle"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg></span></div><h3>Estadísticas e historial</h3><p>Revisa los datos de tus salidas, consulta tu evolución y vuelve a tus rutas guardadas.</p><a href="#descarga" class="card-link">Explorar función <span>↗</span></a></div>
+        </article>
+        <article class="feature-card">
+          <div class="card-image image-poi"><div class="poi-road"></div><span class="poi-marker poi-one">+</span><span class="poi-marker poi-two">⌂</span><span class="poi-marker poi-three">⚒</span><span class="poi-marker poi-four">☕</span><div class="poi-caption">SERVICIOS EN TU CAMINO</div></div>
+          <div class="card-content"><div class="card-meta"><span>04 / EN EL CAMINO</span><span class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a7 7 0 1 1 14 0c0 6.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2"/></svg></span></div><h3>Puntos de interés</h3><p>Encuentra alojamientos, farmacias, talleres y cafeterías útiles para tus salidas.</p><a href="#descarga" class="card-link">Explorar función <span>↗</span></a></div>
+        </article>
       </div>
     </section>
 
-    <section class="community" id="comunidad"><div class="community-inner"><div class="community-art"><div class="community-orbit orbit-a"></div><div class="community-orbit orbit-b"></div><div class="rider r1">🚵</div><div class="rider r2">🚴</div><div class="community-caption">NO PEDALEAS SOLO</div></div><div class="community-copy"><div class="section-kicker">03 — COMUNIDAD</div><h2>Las mejores rutas<br>se comparten.</h2><p>Conecta con otros ciclistas, organiza salidas en grupo y comparte la aventura. Porque cada sendero es mejor cuando tienes con quién recordarlo.</p><ul><li><span>↗</span> Amigos y grupos</li><li><span>↗</span> Salidas compartidas</li><li><span>↗</span> Ubicación en directo en actividades compatibles</li></ul></div></div></section>
+    <section class="community" id="comunidad">
+      <div class="community-image"><div class="community-stamp">RIDE<br>TOGETHER<span>✳</span></div></div>
+      <div class="community-content"><div class="section-label"><span>03</span> EL CAMINO SE COMPARTE</div><h2>Mejor en<br><em>compañía.</em></h2><p>Conecta con otros ciclistas, organiza salidas en grupo y comparte la aventura. Porque hay caminos que se disfrutan aún más cuando se recorren juntos.</p><div class="community-points"><div><span class="point-icon">↗</span><span>Amigos y grupos</span></div><div><span class="point-icon">◎</span><span>Salidas compartidas</span></div><div><span class="point-icon">⌖</span><span>Ubicación en directo en actividades compatibles</span></div></div></div>
+    </section>
 
-    <section class="future section-wrap" id="evolucion"><div class="section-heading"><div><div class="section-kicker">04 — SIEMPRE EN MOVIMIENTO</div><h2>La aventura<br><span>continúa.</span></h2></div><p>Senda MTB sigue evolucionando. Nuevas herramientas y experiencias se incorporarán progresivamente.</p></div><div class="future-grid"><article><div class="future-icon">⚙</div><span>EN EVOLUCIÓN</span><h3>Tu garaje de bicicletas</h3><p>Un espacio para reunir tus bicicletas, componentes y configuraciones.</p></article><article><div class="future-icon">⌁</div><span>EN EVOLUCIÓN</span><h3>Entrenamiento conectado</h3><p>Más posibilidades para entrenar con sensores y dispositivos compatibles.</p></article><article><div class="future-icon">↗</div><span>EN EVOLUCIÓN</span><h3>Nuevas experiencias</h3><p>Seguimos trabajando para ampliar las herramientas de planificación y comunidad.</p></article></div></section>
+    <section class="future section" id="evolucion">
+      <div class="section-head"><div><div class="section-label"><span>04</span> ESTO NO SE DETIENE</div><h2>Seguimos<br><em>abriendo camino.</em></h2></div><p>Senda MTB evoluciona con nuevas ideas y herramientas que iremos incorporando progresivamente.</p></div>
+      <div class="future-grid">
+        <article><div class="future-icon"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z"/></svg></div><span>EN EVOLUCIÓN</span><h3>Tu garaje de bicicletas</h3><p>Un espacio para reunir tus bicicletas, componentes y configuraciones.</p><b>01</b></article>
+        <article><div class="future-icon"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-8 5 16 3-8h4"/></svg></div><span>EN EVOLUCIÓN</span><h3>Entrenamiento conectado</h3><p>Más posibilidades para entrenar con sensores y dispositivos compatibles.</p><b>02</b></article>
+        <article><div class="future-icon"><svg viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-8"/><path d="M14 7h6v6"/></svg></div><span>EN EVOLUCIÓN</span><h3>Nuevas experiencias</h3><p>Seguimos ampliando las herramientas de planificación y comunidad.</p><b>03</b></article>
+      </div>
+    </section>
 
-    <section class="download" id="descarga"><div class="download-text"><div class="section-kicker">05 — PREPARA TU PRÓXIMA SALIDA</div><h2>Tu próxima<br>historia empieza<br><em>en la senda.</em></h2><p>Descubre Senda MTB y acompáñanos en el camino.</p><span class="soon-note">Disponible en Google Play cuando se complete su publicación.</span></div><div class="download-mark"><div class="big-mark">S<span>↗</span></div><div class="download-word">SENDA MTB<br><small>RUTAS · AVENTURA · COMUNIDAD</small></div></div></section>
+    <section class="final-cta" id="descarga"><div class="cta-orb"></div><div class="cta-content"><div class="section-label"><span>05</span> TU PRÓXIMA SALIDA TE ESPERA</div><h2>Nos vemos<br><em>en la montaña.</em></h2><p>Descubre Senda MTB y acompáñanos en el camino.</p><span class="availability">Google Play · Disponible cuando se complete su publicación</span></div><div class="cta-mark"><span>S</span><i>✳</i><small>SENDA MTB</small></div></section>
   </main>
-  <footer class="footer"><a class="brand" href="#inicio"><span class="brand-mark"><svg viewBox="0 0 42 42"><path d="M4 31 16 11l7 11 5-8 10 17H4Z"/><path d="m13 31 8-12 8 12" class="cut"/></svg></span><span>SENDA<span class="brand-light"> MTB</span></span></a><p>Hecha para disfrutar del camino.</p><div class="footer-links"><a href="#funciones">Funciones</a><a href="mailto:hola@senda-mtb.es">Contacto</a></div><small>© <span id="year"></span> Senda MTB. Todos los derechos reservados.</small></footer>
+
+  <footer class="footer"><a class="brand" href="#inicio"><span class="brand-symbol"><svg viewBox="0 0 40 40"><path d="M4 31 16 8l7 14 5-9 9 18H4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m13 31 8-12 8 12" fill="none" stroke="#b8f36b" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>SENDA<span class="brand-muted"> MTB</span></span></a><span class="footer-tagline">Hecha para disfrutar del camino.</span><div class="footer-links"><a href="#funciones">Funciones</a><a href="mailto:hola@senda-mtb.es">Contacto</a></div><small>© <span id="year"></span> SENDA MTB</small></footer>
   <script src="script.js"></script>
 </body>
 </html>
