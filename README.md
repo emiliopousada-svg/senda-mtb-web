@@ -16,7 +16,7 @@ La versión de trabajo se mantiene en la rama `design/landing-page-preview`. La 
 ## Criterios de contenido
 
 - GPS, registro de actividad, mapas MBTiles descargados, rutas GPX, altimetría, historial, estadísticas, puntos de interés, comunidad y sensores Bluetooth se describen como capacidades del proyecto.
-- Garaje de bicicletas y entrenamiento virtual se muestran como evolución prevista, no como funciones disponibles.
+- La web describe únicamente funciones identificadas como disponibles en el inventario de la aplicación; no presenta entrenamiento virtual ni otras propuestas descartadas como servicios disponibles.
 - Las pantallas interactivas de la web son demostraciones visuales; no están conectadas a datos reales de la app.
 - No se presenta una ficha de Google Play ni se promete una descarga hasta que exista el enlace oficial.
-- La política de privacidad y la información legal se añadirán cuando se hayan confirmado los datos del responsable y los procedimientos definitivos.
+- El responsable particular indicado para los textos legales es Emilio Pousada Carballa y el contacto público es info@senda-mtb.es. La política de privacidad y la página de eliminación de cuenta siguen pendientes de validación del tratamiento real de datos y del flujo completo de borrado.
