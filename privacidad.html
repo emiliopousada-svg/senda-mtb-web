@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060908">
+  <title>Política de privacidad | SENDA MTB</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#060908;color:#e2e8f0}
+    *{box-sizing:border-box}body{margin:0;line-height:1.7;background:radial-gradient(circle at 20% 0%,rgba(16,185,129,.12),transparent 38%),#060908}
+    header,main,footer{max-width:900px;margin:auto;padding:24px}
+    header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #26332d}
+    header img{width:48px;height:48px;object-fit:contain}
+    a{color:#6ee7b7}h1,h2{color:#fff;line-height:1.25}h1{font-size:clamp(2rem,5vw,3rem);margin-top:32px}
+    h2{margin-top:30px;font-size:1.25rem}.muted{color:#94a3b8}.panel{background:#101714;border:1px solid #26332d;border-radius:18px;padding:20px;margin:22px 0}
+    .draft{border-color:#b45309;background:#2a1a0b;color:#fed7aa}.button{display:inline-block;background:#10b981;color:#06100b;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700}
+    footer{border-top:1px solid #26332d;color:#94a3b8;font-size:.9rem}nav{display:flex;gap:16px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <header><a href="index.html"><img src="assets/senda-mtb-logo.png" alt="SENDA MTB"></a><div><strong>SENDA MTB</strong><div class="muted">GPS, rutas y comunidad MTB</div></div></header>
+  <main>
+<div class="panel draft"><strong>BORRADOR INTERNO — NO PUBLICAR TODAVÍA</strong><p>El contenido se ha preparado a partir de la documentación técnica del repositorio. Falta validar el inventario de datos y servicios desplegados, los plazos de conservación, el procedimiento completo de eliminación y el aviso legal del prestador.</p></div>
+<h1>Política de privacidad de SENDA MTB</h1>
+<p><strong>Responsable:</strong> Emilio Pousada Carballa, persona física responsable de SENDA MTB.</p>
+<p><strong>Contacto:</strong> <a href="mailto:info@senda-mtb.es">info@senda-mtb.es</a>.</p>
+<p><strong>Última revisión del borrador:</strong> 16 de diciembre de 2026.</p>
+<h2>Datos que puede tratar la aplicación</h2>
+<ul><li>Datos de cuenta y perfil: correo electrónico, apodo y otros datos de perfil que el usuario introduzca, como edad, peso o código de grupo.</li><li>Datos de actividad y ubicación: coordenadas GPS, recorridos, distancia, duración, velocidad y datos de altitud asociados a las actividades.</li><li>Datos de sensores: lecturas disponibles de sensores Bluetooth compatibles, como frecuencia cardíaca, cadencia o potencia.</li><li>Contenido de comunidad: rutas compartidas, comentarios, valoraciones, pertenencia a grupos y datos que el usuario decida publicar.</li><li>Archivos e imágenes: avatar, fotografías asociadas al perfil o a la bicicleta y fotografías que el usuario adjunte a rutas.</li><li>Datos de seguridad opcionales: nombre y teléfono de contactos de emergencia si el usuario los configura.</li></ul>
+<h2>Uso de los datos</h2>
+<p>Los datos se utilizan para prestar las funciones que el usuario solicita: gestionar su cuenta, registrar y consultar actividades, mostrar mapas y rutas, conectar sensores compatibles, sincronizar información y ofrecer las funciones sociales que el usuario decida utilizar.</p>
+<h2>Ubicación y navegación</h2>
+<p>La ubicación precisa se utiliza para registrar actividades y permitir el seguimiento de recorridos. Cuando se utiliza la navegación conectada, la aplicación envía al backend de SENDA MTB datos de ruta necesarios para solicitar indicaciones al motor de rutas configurado. La documentación técnica indica que esas solicitudes no se guardan en colecciones de la aplicación; los registros técnicos del servidor y del proxy dependen de la configuración operativa.</p>
+<h2>Servicios e infraestructura</h2>
+<p>SENDA MTB utiliza una instancia propia de PocketBase para cuentas y sincronización. Determinadas funciones de rutas, puntos de interés y cartografía pueden consultar servicios de routing, datos geográficos o proveedores de mapas. El inventario definitivo de proveedores, sus condiciones y los datos transmitidos por cada función debe confirmarse antes de publicar esta política.</p>
+<h2>Seguridad</h2>
+<p>Las comunicaciones con el backend documentado utilizan HTTPS. En Android, las credenciales de sesión se guardan mediante almacenamiento seguro del dispositivo. La ubicación y otros datos locales se almacenan en el dispositivo para permitir el funcionamiento de las actividades.</p>
+<h2>Conservación y eliminación</h2>
+<p>Los datos de cuenta se conservan mientras la cuenta permanezca activa y conforme a los procesos de eliminación aplicables. La documentación actual indica que la eliminación de la cuenta en el servidor elimina en cascada registros relacionados, pero puede bloquearse si el usuario administra grupos. También indica que las rutas, estadísticas y preferencias guardadas únicamente en el dispositivo permanecen allí después de borrar la cuenta, y que las copias de seguridad y registros operativos tienen una retención dependiente del operador. Estos puntos deben resolverse y precisarse antes de publicar la política definitiva.</p>
+<h2>Derechos y contacto</h2>
+<p>Para ejercer los derechos de acceso, rectificación, supresión, oposición, limitación o portabilidad, escribe a <a href="mailto:info@senda-mtb.es">info@senda-mtb.es</a>, indicando tu solicitud y una forma razonable de verificar tu identidad.</p>
+</main>
+  <footer><nav><a href="index.html">Inicio</a><a href="privacidad.html">Privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta</a><a href="soporte.html">Soporte</a></nav><p>© 2026 SENDA MTB · <a href="mailto:info@senda-mtb.es">info@senda-mtb.es</a></p></footer>
+</body>
+</html>
