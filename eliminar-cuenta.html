@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060908">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://mtbpro.ddns.net; form-action 'self'">
+  <meta name="description" content="Elimina tu cuenta SENDA MTB y los datos asociados almacenados en el servidor.">
+  <title>Eliminar cuenta | SENDA MTB</title>
+  <link rel="stylesheet" href="app/account-deletion-web.css">
+</head>
+<body>
+  <main>
+    <a class="brand" href="index.html">SENDA MTB</a>
+    <h1>Eliminar cuenta de SENDA MTB</h1>
+    <p>Esta página permite eliminar permanentemente tu cuenta y los datos asociados almacenados en el servidor SENDA MTB, incluso si ya no tienes instalada la aplicación.</p>
+    <div class="notice">
+      <strong>Antes de continuar</strong>
+      <ul>
+        <li>Si administras uno o más grupos, transfiere su administración o elimínalos desde la aplicación. El servidor rechazará el borrado mientras seas responsable de un grupo.</li>
+        <li>Los archivos y datos guardados únicamente en este dispositivo no se eliminan desde esta página. Usa la opción de eliminación dentro de la aplicación o borra los datos locales de SENDA MTB desde los ajustes de Android.</li>
+        <li>La eliminación de la cuenta del servidor es permanente y no se puede deshacer.</li>
+      </ul>
+    </div>
+    <form id="account-deletion-form">
+      <label for="account-email">Correo de tu cuenta</label>
+      <input id="account-email" name="email" type="email" autocomplete="username" required>
+      <label for="account-password">Contraseña actual</label>
+      <input id="account-password" name="password" type="password" autocomplete="current-password" required>
+      <label class="confirmation">
+        <input id="account-confirmation" name="confirmation" type="checkbox" required>
+        <span>Confirmo que quiero eliminar permanentemente mi cuenta SENDA MTB y los datos asociados almacenados en el servidor.</span>
+      </label>
+      <p id="account-deletion-status" role="status" aria-live="polite"></p>
+      <button id="account-deletion-submit" type="submit">Eliminar cuenta permanentemente</button>
+    </form>
+    <p class="muted">La contraseña se utiliza únicamente para autenticar esta solicitud. No se guarda en esta página. La comunicación con el servidor se realiza mediante HTTPS.</p>
+    <p><a href="index.html">Volver a SENDA MTB</a></p>
+  </main>
+  <script src="app/account-deletion-web.js" defer></script>
+</body>
+</html>
