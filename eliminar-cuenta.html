@@ -4,66 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060908">
-  <meta name="description" content="Solicita la eliminación de tu cuenta de SENDA MTB y de los datos asociados.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://mtbpro.ddns.net; form-action 'self'">
+  <meta name="description" content="Elimina tu cuenta SENDA MTB y los datos asociados almacenados en el servidor.">
   <title>Eliminar cuenta | SENDA MTB</title>
-  <style>
-    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#060908;color:#e2e8f0}
-    *{box-sizing:border-box}
-    body{margin:0;line-height:1.7;background:radial-gradient(circle at 15% 0%,rgba(16,185,129,.13),transparent 38%),#060908}
-    header,main,footer{width:min(900px,100%);margin:auto;padding:24px}
-    header{display:flex;align-items:center;gap:14px;border-bottom:1px solid #26332d}
-    header img{width:48px;height:48px;object-fit:contain}
-    a{color:#6ee7b7}
-    h1,h2{color:#fff;line-height:1.25}
-    h1{font-size:clamp(2rem,5vw,3rem);margin:32px 0 12px}
-    h2{margin-top:30px;font-size:1.25rem}
-    .muted{color:#94a3b8}
-    .panel{background:#101714;border:1px solid #26332d;border-radius:18px;padding:22px;margin:22px 0}
-    .action{display:inline-flex;align-items:center;justify-content:center;background:#10b981;color:#06100b;padding:13px 19px;border-radius:12px;text-decoration:none;font-weight:800}
-    .action:focus-visible,a:focus-visible{outline:3px solid #f97316;outline-offset:3px}
-    li{margin:.65rem 0}
-    footer{border-top:1px solid #26332d;color:#94a3b8;font-size:.9rem}
-    nav{display:flex;gap:16px;flex-wrap:wrap}
-  </style>
+  <link rel="stylesheet" href="app/account-deletion-web.css">
 </head>
 <body>
-  <header>
-    <a href="index.html" aria-label="Volver a SENDA MTB"><img src="assets/senda-mtb-logo.png" alt="Logotipo de SENDA MTB"></a>
-    <div><strong>SENDA MTB</strong><div class="muted">GPS, rutas y comunidad MTB</div></div>
-  </header>
   <main>
-    <h1>Eliminar tu cuenta de SENDA MTB</h1>
-    <p>Desde esta página puedes solicitar la eliminación de tu cuenta de SENDA MTB y de los datos asociados, aunque ya no tengas la aplicación instalada.</p>
-
-    <section class="panel" aria-labelledby="request-title">
-      <h2 id="request-title">Cómo solicitar la eliminación</h2>
-      <ol>
-        <li>Pulsa el botón y envía el correo desde la dirección vinculada a tu cuenta SENDA MTB.</li>
-        <li>Si ya no tienes acceso a esa dirección, indica el correo de la cuenta y comunícalo en el mensaje para que podamos indicarte cómo verificar que eres su titular.</li>
-        <li>Escribe “Solicitud de eliminación de cuenta SENDA MTB” en el asunto. No envíes tu contraseña ni códigos de acceso.</li>
-        <li>Revisaremos la solicitud y, si necesitamos verificar la titularidad o resolver alguna condición de la cuenta, te responderemos por correo.</li>
-      </ol>
-      <p><a class="action" href="mailto:info@senda-mtb.es?subject=Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta%20SENDA%20MTB&body=Solicito%20la%20eliminaci%C3%B3n%20de%20mi%20cuenta%20SENDA%20MTB.%0A%0ACorreo%20asociado%20a%20la%20cuenta%3A%20">Solicitar eliminación por correo</a></p>
-      <p class="muted">También puedes escribir directamente a <a href="mailto:info@senda-mtb.es">info@senda-mtb.es</a>.</p>
-    </section>
-
-    <h2>Qué datos se eliminan</h2>
-    <p>Una vez verificada y completada la solicitud, se elimina la cuenta del servicio y los datos asociados almacenados en los sistemas de SENDA MTB, de acuerdo con las obligaciones legales aplicables. Si excepcionalmente fuera necesario conservar algún dato por motivos legales o de seguridad, te informaremos del motivo y del alcance de esa conservación.</p>
-
-    <h2>Situaciones que pueden requerir pasos adicionales</h2>
-    <ul>
-      <li><strong>Administración de grupos:</strong> si tu cuenta administra un grupo, puede ser necesario transferir su administración o resolver la situación del grupo antes de completar el borrado. Te indicaremos cómo proceder.</li>
-      <li><strong>Datos guardados únicamente en tu dispositivo:</strong> la solicitud remota no borra automáticamente los archivos y datos que solo estén almacenados localmente en tu móvil. Antes de desinstalar la aplicación, elimina desde ella los datos locales que quieras borrar y, si fuera necesario, borra sus datos desde los ajustes de Android.</li>
-      <li><strong>Copias de seguridad y registros técnicos:</strong> la eliminación de los datos activos no implica necesariamente la desaparición inmediata de copias de seguridad o registros técnicos. La conservación aplicable debe estar descrita en la política de privacidad.</li>
-    </ul>
-
-    <h2>Contacto</h2>
-    <p>Para cualquier duda sobre la solicitud de eliminación, contacta con <a href="mailto:info@senda-mtb.es">info@senda-mtb.es</a>.</p>
-    <p class="muted">Esta página corresponde al servicio SENDA MTB.</p>
+    <a class="brand" href="index.html">SENDA MTB</a>
+    <h1>Eliminar cuenta de SENDA MTB</h1>
+    <p>Esta página permite eliminar permanentemente tu cuenta y los datos asociados almacenados en el servidor SENDA MTB, incluso si ya no tienes instalada la aplicación.</p>
+    <div class="notice">
+      <strong>Antes de continuar</strong>
+      <ul>
+        <li>Si administras uno o más grupos, transfiere su administración o elimínalos desde la aplicación. El servidor rechazará el borrado mientras seas responsable de un grupo.</li>
+        <li>Los archivos y datos guardados únicamente en este dispositivo no se eliminan desde esta página. Usa la opción de eliminación dentro de la aplicación o borra los datos locales de SENDA MTB desde los ajustes de Android.</li>
+        <li>La eliminación de la cuenta del servidor es permanente y no se puede deshacer.</li>
+      </ul>
+    </div>
+    <form id="account-deletion-form">
+      <label for="account-email">Correo de tu cuenta</label>
+      <input id="account-email" name="email" type="email" autocomplete="username" required>
+      <label for="account-password">Contraseña actual</label>
+      <input id="account-password" name="password" type="password" autocomplete="current-password" required>
+      <label class="confirmation">
+        <input id="account-confirmation" name="confirmation" type="checkbox" required>
+        <span>Confirmo que quiero eliminar permanentemente mi cuenta SENDA MTB y los datos asociados almacenados en el servidor.</span>
+      </label>
+      <p id="account-deletion-status" role="status" aria-live="polite"></p>
+      <button id="account-deletion-submit" type="submit">Eliminar cuenta permanentemente</button>
+    </form>
+    <p class="muted">La contraseña se utiliza únicamente para autenticar esta solicitud. No se guarda en esta página. La comunicación con el servidor se realiza mediante HTTPS.</p>
+    <p><a href="index.html">Volver a SENDA MTB</a></p>
   </main>
-  <footer>
-    <nav><a href="index.html">Inicio</a><a href="mailto:info@senda-mtb.es">Contacto</a></nav>
-    <p>© 2026 SENDA MTB</p>
-  </footer>
+  <script src="app/account-deletion-web.js" defer></script>
 </body>
 </html>
